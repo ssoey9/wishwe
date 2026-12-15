@@ -36,11 +36,18 @@
 | 꾸미기 · 모자 해금 | 표정·모자·배경. 모자는 돈이 아니라 참여 횟수와 시즌으로 열려요 |
 | 게스트 참여 | 공유 링크로 가입 없이 닉네임만 정하고 놀러 가요 |
 
-## 어떻게 만들었나: PRD → AI 바이브 코딩
+## 기술 스택
 
-- PRD·기능 명세(`PRD.md`, `SPEC.md`)를 먼저 쓰고, **SPEC의 FR "확인" 문장을 그대로 테스트**로 삼았어요.
-- Claude가 `CLAUDE.md`와 `.claude/agents/`의 역할(planner → generator → reviewer → tester → verifier …)을 따라 task 단위로 만들고, `make check`(타입 검사 · 린트 · 단위 테스트 · 빌드 · E2E)를 통과해야 완료로 봤어요.
-- 명세에 없던 결정 52건은 `DECISION.md`에 근거와 함께 남겼어요.
+| 구분 | 사용 |
+|---|---|
+| 프론트엔드 | Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 |
+| 백엔드 · DB | Supabase (Auth · Postgres · RLS) |
+| 로그인 | 카카오 · 구글 OAuth, 게스트 |
+| 테스트 | Vitest · Playwright |
+| 배포 | Vercel · PWA |
+| AI 모델 | Claude · ChatGPT |
+
+## 문서
 
 | 문서 | 내용 |
 |---|---|
@@ -65,7 +72,7 @@
 ## 팀
 
 - 기획 · PRD · 디자인: [@ssoey9](https://github.com/ssoey9)
-- 개발: 팀원과 함께 Claude로 바이브 코딩
+- 개발: 팀원
 
 ---
 
