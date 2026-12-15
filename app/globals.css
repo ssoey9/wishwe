@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* DESIGN.md 3장의 색 토큰 */
+@theme {
+  --color-ink: #1e1d1b;
+  --color-page: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-muted: #8e8a84;
+  --color-line: #efefef;
+  --color-panel: #f0eee9;
+  --color-track: #d7dadf;
+  --color-accent: #ffe7a3;
+  --color-accent-soft: #fff8e3;
+  --color-accent-ink: #b08a1e;
+  --color-room-wall: #d1dbe8;
+  --color-room-floor: #c4cddd;
+  --color-spot: #fbf1d4;
+  --color-toss: #3182f6;
+  --color-kakaopay: #fee500;
+}
+
+/* DESIGN.md 10.2의 방 배경·조명. 하늘빛의 벽·바닥·고인 빛은 위의 room-wall·room-floor·spot이다. */
+@theme static {
+  --color-room-beam: #ebeee4;
+  --color-night-wall: #374162;
+  --color-night-floor: #586180;
+  --color-night-beam: #828189;
+  --color-night-spot: #d9cbb6;
+  --color-pink-wall: #d79ea0;
+  --color-pink-floor: #e1b6ad;
+  --color-pink-beam: #f3bca9;
+  --color-pink-spot: #fcdebd;
+  --color-green-wall: #7a8c76;
+  --color-green-floor: #8f966a;
+  --color-green-beam: #b9bba1;
+  --color-green-spot: #f4e4b9;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  /* DESIGN.md 4장의 시스템 글꼴 묶음 */
+  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+/* 방: 배경과 조명은 한 쌍으로 바뀐다(DEC-015). data-bg는 lib/look.ts의 ROOM_BGS와 같다.
+   --room-ink는 벽 위에 바로 놓이는 글자(로고, 제목)의 색이다. */
+.room[data-bg="1"] {
+  --wall: var(--color-room-wall);
+  --floor: var(--color-room-floor);
+  --beam: var(--color-room-beam);
+  --spot: var(--color-spot);
+  --room-ink: var(--color-ink);
+}
+.room[data-bg="2"] {
+  --wall: var(--color-night-wall);
+  --floor: var(--color-night-floor);
+  --beam: var(--color-night-beam);
+  --spot: var(--color-night-spot);
+  --room-ink: var(--color-surface);
+}
+.room[data-bg="3"] {
+  --wall: var(--color-pink-wall);
+  --floor: var(--color-pink-floor);
+  --beam: var(--color-pink-beam);
+  --spot: var(--color-pink-spot);
+  --room-ink: var(--color-ink);
+}
+.room[data-bg="4"] {
+  --wall: var(--color-green-wall);
+  --floor: var(--color-green-floor);
+  --beam: var(--color-green-beam);
+  --spot: var(--color-green-spot);
+  --room-ink: var(--color-ink);
+}
+
+/* 전등에서 퍼지는 사다리꼴 빛줄기와 바닥에 고인 빛 (DESIGN.md 6장: 빛은 CSS로 만든다) */
+.room-stage {
+  /* 벽과 바닥. 수평선은 무대 높이의 79% */
+  background: linear-gradient(to bottom, var(--wall) 79%, var(--floor) 79%);
+}
+.room-beam {
+  clip-path: polygon(38% 0, 52% 0, 100% 100%, 0 100%);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--beam) 90%, transparent),
+    color-mix(in srgb, var(--beam) 40%, transparent) 80%,
+    transparent
+  );
+}
+.room-spot {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--spot) 55%, color-mix(in srgb, var(--spot) 45%, transparent) 82%, transparent);
+}
+
+/* 스프라이트: 그림은 칸을 꽉 채운다 */
+.sprite {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* 아래에서 올라오는 서랍, 깜고의 말풍선, 졸 때 떠오르는 zzz */
+@keyframes sheet-up {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+@keyframes zzz-float {
+  from {
+    transform: translateY(20%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-60%);
+    opacity: 0;
+  }
+}
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+  }
+}
+.sheet {
+  animation: sheet-up 240ms ease-out;
+}
+.bubble {
+  /* 조금 뒤에 나타난다. 서버가 그린 정지 이미지가 움직이기 시작할 때 말풍선이 깜빡이지 않게 한다 */
+  animation: bubble-in 200ms 300ms both ease-out;
+}
+.zzz {
+  animation: zzz-float 2s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .bubble,
+  .zzz {
+    animation: none;
+  }
+}

@@ -1,0 +1,219 @@
+[
+  {
+    "id": "FR-01",
+    "behavior": "로그아웃 후 다시 로그인해도 깜고·방·옷장·친구가 그대로 있다",
+    "verification": "node scripts/verify.mjs \"FR-01\"",
+    "state": "passing",
+    "evidence": "report.md T01, loop 3"
+  },
+  {
+    "id": "FR-02",
+    "behavior": "로그인 없이 공유 링크로 들어와 보태기 완료까지 클릭 5번 이내이고, 가입 후 그 보태기가 내 기록에 남는다",
+    "verification": "npx playwright test -g \"FR-02\"",
+    "state": "passing",
+    "evidence": "report.md T04, loop 1"
+  },
+  {
+    "id": "FR-03",
+    "behavior": "꾸미기를 저장하면 홈과 친구가 보는 내 방이 같다",
+    "verification": "node scripts/verify.mjs \"FR-03\"",
+    "state": "passing",
+    "evidence": "report.md T02, loop 2"
+  },
+  {
+    "id": "FR-04",
+    "behavior": "깜고 상태 함수에 t=7초를 넣으면 '바라보기', t=18초를 넣으면 '졸기'가 계산된다",
+    "verification": "node scripts/verify.mjs \"FR-04\"",
+    "state": "passing",
+    "evidence": "report.md T02, loop 1"
+  },
+  {
+    "id": "FR-05",
+    "behavior": "꾸미기 서랍에서 모자를 고르면 저장 전에도 무대의 깜고가 그 모자를 쓴다",
+    "verification": "node scripts/verify.mjs \"FR-05\"",
+    "state": "passing",
+    "evidence": "report.md T02, loop 2"
+  },
+  {
+    "id": "FR-06",
+    "behavior": "'친구만'인 방을 친구가 아닌 계정이 열면 '친구만 볼 수 있어요'가 나오고, 위시 공유 링크로 들어온 사람은 그 위시 카드까지 볼 수 있다",
+    "verification": "node scripts/verify.mjs \"FR-06\"",
+    "state": "passing",
+    "evidence": "report.md T06, loop 1"
+  },
+  {
+    "id": "FR-07",
+    "behavior": "가격이나 상품 정보 없이 위시를 저장하면 서버가 거절한다",
+    "verification": "node scripts/verify.mjs \"FR-07\"",
+    "state": "passing",
+    "evidence": "report.md T03, loop 1"
+  },
+  {
+    "id": "FR-08",
+    "behavior": "200,000원 상품의 목표는 140,000원, 주인 부담은 60,000원이다 (99,000원 → 70,000원)",
+    "verification": "node scripts/verify.mjs \"FR-08\"",
+    "state": "passing",
+    "evidence": "report.md T13, loop 1"
+  },
+  {
+    "id": "FR-09",
+    "behavior": "상품 링크 정보 가져오기에 실패해도 직접 입력으로 위시를 만들 수 있다",
+    "verification": "node scripts/verify.mjs \"FR-09\"",
+    "state": "passing",
+    "evidence": "report.md T03, loop 1"
+  },
+  {
+    "id": "FR-10",
+    "behavior": "공유 링크(/w/[id])로 들어오면 해당 위시 카드가 보이는 방이 열린다",
+    "verification": "npx playwright test -g \"FR-10\"",
+    "state": "passing",
+    "evidence": "report.md T03, loop 1"
+  },
+  {
+    "id": "FR-11",
+    "behavior": "보태기 금액 999원·1,500원은 거절되고, 남은 금액보다 큰 금액은 거절된다",
+    "verification": "node scripts/verify.mjs \"FR-11\"",
+    "state": "passing",
+    "evidence": "report.md T04, loop 1"
+  },
+  {
+    "id": "FR-12",
+    "behavior": "송금 링크 없는 위시에는 보태기 버튼이 없고 '응원 편지 쓰기'만 보인다",
+    "verification": "npx playwright test -g \"FR-12\"",
+    "state": "passing",
+    "evidence": "report.md T04, loop 2"
+  },
+  {
+    "id": "FR-13",
+    "behavior": "참여자 화면과 API 응답 어디에도 다른 사람의 금액이 없다",
+    "verification": "node scripts/verify.mjs \"FR-13\"",
+    "state": "passing",
+    "evidence": "report.md T13, loop 1"
+  },
+  {
+    "id": "FR-14",
+    "behavior": "'보냈어요' 합계 98,000원, 목표 140,000원이면 진행률이 70%로 표시된다",
+    "verification": "node scripts/verify.mjs \"FR-14\"",
+    "state": "passing",
+    "evidence": "report.md T13, loop 1"
+  },
+  {
+    "id": "FR-15",
+    "behavior": "공개일에 100% 미만이면 세 가지 선택지(내 돈으로 구매 / 더 저렴한 위시로 변경 / 돌려주기 안내)가 나온다",
+    "verification": "node scripts/verify.mjs \"FR-15\"",
+    "state": "passing",
+    "evidence": "report.md T05, loop 2"
+  },
+  {
+    "id": "FR-16",
+    "behavior": "공개일 전 주인 계정으로 편지 내용을 요청하면 서버가 거절한다",
+    "verification": "node scripts/verify.mjs \"FR-16\"",
+    "state": "passing",
+    "evidence": "report.md T05, loop 4"
+  },
+  {
+    "id": "FR-17",
+    "behavior": "시계를 공개일로 맞추면 선물 상자를 열 수 있다",
+    "verification": "node scripts/verify.mjs \"FR-17\"",
+    "state": "passing",
+    "evidence": "report.md T05, loop 4"
+  },
+  {
+    "id": "FR-18",
+    "behavior": "헤드폰 위시가 끝나면 옷장에 헤드폰 아이템이 1개 생긴다",
+    "verification": "node scripts/verify.mjs \"FR-18\"",
+    "state": "passing",
+    "evidence": "report.md T05, loop 2"
+  },
+  {
+    "id": "FR-19",
+    "behavior": "고마움 인증 후 참여자마다 알림이 1번씩 간다",
+    "verification": "node scripts/verify.mjs \"FR-19\"",
+    "state": "passing",
+    "evidence": "report.md T05, loop 2"
+  },
+  {
+    "id": "FR-20",
+    "behavior": "한쪽만 수락한 상태에서는 피드에 서로의 소식이 나오지 않는다",
+    "verification": "node scripts/verify.mjs \"FR-20\"",
+    "state": "passing",
+    "evidence": "report.md T06, loop 1"
+  },
+  {
+    "id": "FR-21",
+    "behavior": "피드 어디에도 금액이 없고, 같은 위시에 1시간 안에 4명이 보태면 카드 1장으로 묶인다",
+    "verification": "node scripts/verify.mjs \"FR-21\"",
+    "state": "passing",
+    "evidence": "report.md T06, loop 1"
+  },
+  {
+    "id": "FR-22",
+    "behavior": "방명록을 남기면 주인 방 보드에 바로 보인다",
+    "verification": "node scripts/verify.mjs \"FR-22\"",
+    "state": "passing",
+    "evidence": "report.md T07, loop 3"
+  },
+  {
+    "id": "FR-23",
+    "behavior": "같은 사람이 리액션을 두 번 눌러도 리액션 수는 1만 오른다",
+    "verification": "node scripts/verify.mjs \"FR-23\"",
+    "state": "passing",
+    "evidence": "report.md T11, loop 1"
+  },
+  {
+    "id": "FR-24",
+    "behavior": "달성 카드 이미지(1080×1920)에 금액 텍스트가 없다",
+    "verification": "npx playwright test -g \"FR-24\"",
+    "state": "not_started",
+    "evidence": ""
+  },
+  {
+    "id": "FR-25",
+    "behavior": "표정을 바꾸면 피드와 친구 목록의 내 얼굴이 바로 바뀐다",
+    "verification": "node scripts/verify.mjs \"FR-25\"",
+    "state": "passing",
+    "evidence": "report.md T02, loop 2"
+  },
+  {
+    "id": "FR-26",
+    "behavior": "12월 9일이면 겨울 트리, 4월 1일이면 벚꽃나무가 선택된다",
+    "verification": "node scripts/verify.mjs \"FR-26\"",
+    "state": "passing",
+    "evidence": "report.md T08, loop 1"
+  },
+  {
+    "id": "FR-27",
+    "behavior": "1만 원과 5천 원을 보탠 사람이 같은 모자 해금 보상을 받는다",
+    "verification": "node scripts/verify.mjs \"FR-27\"",
+    "state": "passing",
+    "evidence": "report.md T12, loop 1"
+  },
+  {
+    "id": "FR-28",
+    "behavior": "끈 종류의 알림은 오지 않는다",
+    "verification": "npx playwright test -g \"FR-28\"",
+    "state": "not_started",
+    "evidence": ""
+  },
+  {
+    "id": "FR-29",
+    "behavior": "금지어가 든 방명록은 저장되지 않는다",
+    "verification": "node scripts/verify.mjs \"FR-29\"",
+    "state": "passing",
+    "evidence": "report.md T07, loop 3"
+  },
+  {
+    "id": "FR-30",
+    "behavior": "같은 계정·게스트 토큰의 한 위시 하루 4번째 보태기는 거절된다",
+    "verification": "node scripts/verify.mjs \"FR-30\"",
+    "state": "passing",
+    "evidence": "report.md T07, loop 3"
+  },
+  {
+    "id": "FR-31",
+    "behavior": "PWA 설치 후 실행하면 주소창 없이 하단 탭 4개가 보인다",
+    "verification": "npx playwright test -g \"FR-31\"",
+    "state": "not_started",
+    "evidence": ""
+  }
+]

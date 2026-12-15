@@ -1,0 +1,3 @@
+# bash와 make는 CRLF 줄바꿈에서 깨진다
+*.sh text eol=lf
+Makefile text eol=lf
